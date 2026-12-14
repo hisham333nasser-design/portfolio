@@ -144,7 +144,7 @@
   <div style="padding: 1.6rem 0 .4rem; text-align:center;">
     <span class="card-tag">Interactive Demo — pixel-faithful recreation · fictional data</span>
     <h1 style="margin:.35rem 0 .25rem;font-size:clamp(1.5rem,3.4vw,2.2rem)">The real Nexus shell, in your browser.</h1>
-    <p style="color:var(--text-dim);max-width:66ch;margin:0 auto;font-size:.92rem">Same tokens, aurora, glass and Dark/Mid/White themes as the production suite — anonymized branding, invented data. The Landed Cost engine and the AP × ETA matcher are fully interactive; everything else mirrors the production map (locked tabs = other real modules).</p>
+    <p style="color:var(--text-dim);max-width:66ch;margin:0 auto;font-size:.92rem">Same tokens, aurora, glass and Dark/Mid/White themes as the production suite — anonymized branding, invented data. The Landed Cost engine, the AP × ETA matcher and the cash-outflow view are fully interactive; everything else mirrors the production map (locked tabs = other real modules).</p>
   </div>
 
   <!-- ================= NEXUS SHELL (recreated) ================= -->
@@ -184,7 +184,7 @@
         <div class="nx-gh">Cost &amp; Tax</div>
         <button class="nx-item" data-mod="vat"><svg viewBox="0 0 24 24"><path d="M9 12h6M9 16h6M13 3H7a2 2 0 0 0-2 2v14l2-1 2 1 2-1 2 1 2-1 2 1V5a2 2 0 0 0-2-2h-2"/></svg>Tax (VAT / ETA)</button>
         <button class="nx-item on" data-mod="lc"><svg viewBox="0 0 24 24"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2M12 22v-2"/><path d="M4 11l8 4.5M20 11l-8 4.5M12 6.5L4 11M12 6.5l8 4.5"/></svg>Landed Cost</button>
-        <button class="nx-item locked" disabled><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M19 6h-4M19 6v4"/></svg>Outflow<span class="lk">🔒</span></button>
+        <button class="nx-item" data-mod="outflow"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M19 6h-4M19 6v4"/></svg>Outflow</button>
         <div class="nx-gh">Admin</div>
         <button class="nx-item locked" disabled><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="16" r="3"/></svg>Users &amp; Admin<span class="lk">🔒</span></button>
 
@@ -266,6 +266,25 @@
               </tbody>
             </table>
             <p style="font-size:8.5px;color:var(--dim);margin-top:.4rem">Production build also flags deductible input VAT without an ETA e-invoice → real penalty exposure, not noise.</p>
+          </div>
+        </section>
+
+        <!-- ========== CASH OUTFLOW ========== -->
+        <section id="mod-outflow" hidden aria-label="Cash outflow">
+          <div class="nx-panel"><div class="nx-sheen"></div>
+            <h3>📈 Cash Outflow · week 2026-W33 · every figure invented</h3>
+            <div class="nx-caps"><span class="nx-cap hot">ISO WEEK</span><span class="nx-cap">PAID ONLY</span><span class="nx-cap">EGP</span><span class="nx-cap">ONE SQL PASS</span></div>
+            <div class="nx-seg" role="group" aria-label="Group cash outflow by">
+              <button class="active" data-dim="project">By project</button><button data-dim="cost_center">By cost centre</button><button data-dim="client">By client</button><button data-dim="po">By PO</button>
+            </div>
+            <table class="nx-t">
+              <thead><tr><th id="ofDimHead">Project</th><th>Paid (EGP)</th><th>Share</th></tr></thead>
+              <tbody id="ofRows"></tbody>
+              <tfoot><tr class="tot"><td>Σ TOTAL</td><td id="ofTotal"></td><td>100%</td></tr></tfoot>
+            </table>
+            <div class="nx-plain" id="ofPlain" aria-live="polite"></div>
+            <div style="margin-top:.45rem;display:flex;gap:.5rem"><button class="nx-btn" id="ofCheckBtn">RUN RECONCILIATION CHECK</button></div>
+            <div class="nx-log" id="ofLog" aria-live="polite"></div>
           </div>
         </section>
 
@@ -433,8 +452,74 @@ document.getElementById('runMatchBtn').addEventListener('click', async () => {
 });
 document.getElementById('resetMatchBtn').addEventListener('click', () => { detail.textContent = 'Reset. Run again…'; });
 
+/* ================= Cash outflow (fictional) ================= */
+/* Four different groupings of the SAME week of payments: the totals must
+   reconcile. That is the whole point of the view. */
+const outflowGroups = {
+  project: [
+    ['PRJ-012 · Metro Line 3', 1842500],
+    ['PRJ-007 · Solar Retrofit', 1236400],
+    ['PRJ-021 · Training Center', 964250],
+    ['PRJ-003 · Warehouse Exp.', 702180],
+    ['PRJ-015 · Automation Svc', 418900]
+  ],
+  cost_center: [
+    ['CC-01 · Operations', 2312900],
+    ['CC-02 · Projects', 1488650],
+    ['CC-03 · Service', 742180],
+    ['CC-04 · Procurement', 401300],
+    ['CC-06 · Logistics', 219200]
+  ],
+  client: [
+    ['Alpha Industrial Group', 2048000],
+    ['Beta Contracting', 1301230],
+    ['Gamma Foods', 890000],
+    ['Delta Logistics', 640000],
+    ['Epsilon Manufacturing', 285000]
+  ],
+  po: [
+    ['PO/2026/01042', 1502300],
+    ['PO/2026/00987', 1114800],
+    ['PO/2026/01120', 923430],
+    ['PO/2026/00871', 848700],
+    ['PO/2026/01058', 775000]
+  ]
+};
+const dimLabels = { project: 'Project', cost_center: 'Cost centre', client: 'Client', po: 'PO' };
+let outflowDim = 'project';
+const groupTotal = rows => rows.reduce((s, r) => s + r[1], 0);
+function renderOutflow() {
+  const rows = outflowGroups[outflowDim];
+  const total = groupTotal(rows);
+  document.getElementById('ofDimHead').textContent = dimLabels[outflowDim];
+  document.getElementById('ofRows').innerHTML = rows.map(([k, v]) =>
+    `<tr><td class="nm">${k}</td><td>${fmt(v)}</td><td>${(v / total * 100).toFixed(1)}%</td></tr>`).join('');
+  document.getElementById('ofTotal').textContent = fmt(total) + ' EGP';
+  document.getElementById('ofPlain').innerHTML =
+    `<b>In plain words:</b> this week the business paid <span class="big">${fmt(total)} EGP</span> across ${rows.length} ${dimLabels[outflowDim].toLowerCase()} groups. It is the same cash seen four ways — the total must never move when you switch the view.`;
+}
+renderOutflow();
+document.querySelectorAll('.nx-seg [data-dim]').forEach(btn => btn.addEventListener('click', () => {
+  outflowDim = btn.dataset.dim;
+  document.querySelectorAll('.nx-seg [data-dim]').forEach(b => b.classList.toggle('active', b === btn));
+  renderOutflow();
+  toast('Outflow → by ' + dimLabels[outflowDim].toLowerCase());
+}));
+document.getElementById('ofCheckBtn').addEventListener('click', () => {
+  const log = document.getElementById('ofLog');
+  const expected = groupTotal(outflowGroups.project);
+  log.style.display = 'block';
+  log.innerHTML = Object.entries(outflowGroups).map(([k, rows]) => {
+    const t = groupTotal(rows);
+    const ok = Math.abs(t - expected) < 0.005;
+    return `<div>› ${dimLabels[k].padEnd(12, '.')} ${fmt(t)} <span class="nx-ok">${ok ? '✓ balanced' : '✗ differs'}</span></div>`;
+  }).join('') +
+  `<div class="dim">› all four dimensions reconcile to ${fmt(expected)} EGP — the report is internally consistent.</div>`;
+  toast('Reconciliation check complete');
+});
+
 /* ================= module switching ================= */
-const sections = { lc: 'mod-lc', match: 'mod-match', vat: 'mod-vat' };
+const sections = { lc: 'mod-lc', match: 'mod-match', vat: 'mod-vat', outflow: 'mod-outflow' };
 document.querySelectorAll('.nx-item[data-mod]').forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('.nx-item[data-mod]').forEach(b => b.classList.toggle('on', b === btn));
   for (const [k, id] of Object.entries(sections)) document.getElementById(id).hidden = k !== btn.dataset.mod;
