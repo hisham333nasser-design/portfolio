@@ -120,6 +120,21 @@
     .nx-details summary{cursor:pointer;font-size:9.5px;color:var(--dim);user-select:none;list-style:none}
     .nx-details summary::before{content:'▸ '}
     .nx-details[open] summary::before{content:'▾ '}
+
+    /* ---- Cash outflow report ---- */
+    .of-kpi .vl{font-size:19px}
+    .of-kpi .vl.of-big{font-size:24px;letter-spacing:-.02em}
+    .of-delta{color:var(--em);font-weight:700}
+    .of-spark{display:flex;align-items:flex-end;gap:8px;height:64px;margin:.6rem 0 .1rem;padding:0 2px}
+    .of-spark .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+    .of-spark .bar{width:100%;border-radius:3px 3px 0 0;background:rgba(34,211,238,.22);border:1px solid rgba(34,211,238,.18);border-bottom:0;transition:height .35s var(--ease-out)}
+    .of-spark .col.now .bar{background:linear-gradient(180deg,rgba(34,211,238,.9),rgba(52,211,153,.75));border-color:rgba(34,211,238,.6)}
+    .of-spark .lbl{font:8.5px 'JetBrains Mono',monospace;color:var(--faint);letter-spacing:.02em}
+    .of-spark .col.now .lbl{color:var(--cy)}
+    .of-track{background:rgba(148,163,184,.12);border-radius:3px;height:5px;width:100%;overflow:hidden}
+    .of-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cy),var(--em))}
+    .of-pct{font:9px 'JetBrains Mono',monospace;color:var(--dim);width:36px;text-align:right;flex:none}
+    .of-share{display:flex;align-items:center;gap:6px}
   </style>
 </head>
 <body>
@@ -274,11 +289,17 @@
           <div class="nx-panel"><div class="nx-sheen"></div>
             <h3>📈 Cash Outflow · week 2026-W33 · every figure invented</h3>
             <div class="nx-caps"><span class="nx-cap hot">ISO WEEK</span><span class="nx-cap">PAID ONLY</span><span class="nx-cap">EGP</span><span class="nx-cap">ONE SQL PASS</span></div>
+
+            <div class="nx-kpis of-kpi" id="ofKpis" aria-label="Cash outflow KPIs"></div>
+
+            <div class="nx-gh" style="padding-left:0">Six-week trend · same source, one query</div>
+            <div class="of-spark" id="ofSpark" aria-label="Six-week cash outflow trend"></div>
+
             <div class="nx-seg" role="group" aria-label="Group cash outflow by">
               <button class="active" data-dim="project">By project</button><button data-dim="cost_center">By cost centre</button><button data-dim="client">By client</button><button data-dim="po">By PO</button>
             </div>
             <table class="nx-t">
-              <thead><tr><th id="ofDimHead">Project</th><th>Paid (EGP)</th><th>Share</th></tr></thead>
+              <thead><tr><th id="ofDimHead">Project</th><th>Paid (EGP)</th><th>Share of week</th></tr></thead>
               <tbody id="ofRows"></tbody>
               <tfoot><tr class="tot"><td>Σ TOTAL</td><td id="ofTotal"></td><td>100%</td></tr></tfoot>
             </table>
@@ -485,15 +506,42 @@ const outflowGroups = {
     ['PO/2026/01058', 775000]
   ]
 };
+const outflowWeeks = [
+  { week: '2026-W28', total: 4213800 },
+  { week: '2026-W29', total: 4792600 },
+  { week: '2026-W30', total: 3904500 },
+  { week: '2026-W31', total: 5512400 },
+  { week: '2026-W32', total: 4600000 },
+  { week: '2026-W33', total: 5164230 }
+];
 const dimLabels = { project: 'Project', cost_center: 'Cost centre', client: 'Client', po: 'PO' };
+const PAYMENTS_SETTLED = 37;
 let outflowDim = 'project';
 const groupTotal = rows => rows.reduce((s, r) => s + r[1], 0);
+
 function renderOutflow() {
   const rows = outflowGroups[outflowDim];
   const total = groupTotal(rows);
+  const week = outflowWeeks[outflowWeeks.length - 1];
+  const prev = outflowWeeks[outflowWeeks.length - 2];
+  const delta = (week.total / prev.total - 1) * 100;
+  const top = rows.reduce((a, b) => (b[1] > a[1] ? b : a));
+
+  document.getElementById('ofKpis').innerHTML =
+    `<div class="nx-kpi"><div class="lb">Total paid · ${week.week.slice(5)}</div><div class="vl of-big">${fmt(total)}</div><div class="dl">EGP · <span class="of-delta">▲ ${delta.toFixed(1)}%</span> vs ${prev.week.slice(5)}</div></div>` +
+    `<div class="nx-kpi"><div class="lb">Largest ${dimLabels[outflowDim].toLowerCase()}</div><div class="vl">${fmt(top[1])}</div><div class="dl">${top[0]} · ${(top[1] / total * 100).toFixed(1)}% of week</div></div>` +
+    `<div class="nx-kpi"><div class="lb">Avg / working day</div><div class="vl">${fmt(total / 5)}</div><div class="dl">5 working days</div></div>` +
+    `<div class="nx-kpi"><div class="lb">Payments settled</div><div class="vl">${PAYMENTS_SETTLED}</div><div class="dl">avg ${fmt(total / PAYMENTS_SETTLED)} each</div></div>`;
+
+  const maxWeek = Math.max(...outflowWeeks.map(w => w.total));
+  document.getElementById('ofSpark').innerHTML = outflowWeeks.map((w, i) =>
+    `<div class="col${i === outflowWeeks.length - 1 ? ' now' : ''}" title="${w.week}: ${fmt(w.total)} EGP"><div class="bar" style="height:${Math.max(6, Math.round(w.total / maxWeek * 100))}%"></div><span class="lbl">${w.week.slice(5)}</span></div>`).join('');
+
   document.getElementById('ofDimHead').textContent = dimLabels[outflowDim];
-  document.getElementById('ofRows').innerHTML = rows.map(([k, v]) =>
-    `<tr><td class="nm">${k}</td><td>${fmt(v)}</td><td>${(v / total * 100).toFixed(1)}%</td></tr>`).join('');
+  document.getElementById('ofRows').innerHTML = rows.map(([k, v]) => {
+    const pct = (v / total * 100).toFixed(1);
+    return `<tr><td class="nm">${k}</td><td>${fmt(v)}</td><td><div class="of-share"><div class="of-track"><div class="of-bar" style="width:${pct}%"></div></div><span class="of-pct">${pct}%</span></div></td></tr>`;
+  }).join('');
   document.getElementById('ofTotal').textContent = fmt(total) + ' EGP';
   document.getElementById('ofPlain').innerHTML =
     `<b>In plain words:</b> this week the business paid <span class="big">${fmt(total)} EGP</span> across ${rows.length} ${dimLabels[outflowDim].toLowerCase()} groups. It is the same cash seen four ways — the total must never move when you switch the view.`;
