@@ -1,52 +1,109 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Business Analyst &amp; Automation Portfolio — Hisham Nasser</title>
-  <meta name="description" content="Business Analyst portfolio: defining business metrics, mining operational data, building dashboards and automating reporting with SQL, ETL/Power Query, Python and Excel VBA." />
+  <title>Business Analysis &amp; Automation — Hisham Nasser</title>
+  <meta name="description" content="Business Analyst working where finance, procurement and operations meet: metric definition, SQL and Python analysis, dashboards and reporting automation in Odoo 17, Power BI and Excel VBA." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://hisham333nasser-design.github.io/portfolio/ba.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Business Analyst &amp; Automation Portfolio — Hisham Nasser" />
-  <meta property="og:description" content="From messy operations data to metrics, dashboards and automation that move decisions." />
+  <meta property="og:title" content="Business Analysis &amp; Automation — Hisham Nasser" />
+  <meta property="og:description" content="From scattered records to numbers you can defend." />
   <meta property="og:url" content="https://hisham333nasser-design.github.io/portfolio/ba.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
   <style>
-    /* Scoped additions for the BA portfolio page */
-    .metric-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
-    .metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .metric-card .metric-head { display: flex; align-items: center; gap: .6rem; width: 100%; padding: 14px 16px; background: transparent; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
-    .metric-card .metric-head:hover { background: var(--accent-soft); }
-    .metric-card .metric-name { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--accent); }
-    .metric-card .metric-one-liner { display: block; font-size: 11.5px; color: var(--text-dim); margin-top: 2px; }
-    .metric-card .metric-arrow { margin-left: auto; color: var(--text-dim); transition: transform .2s; font-size: 12px; }
-    .metric-card.open .metric-arrow { transform: rotate(90deg); }
-    .metric-card .metric-detail { display: none; padding: 0 16px 14px; font-size: 12px; }
-    .metric-card.open .metric-detail { display: block; }
-    .metric-card dl { display: grid; grid-template-columns: 92px 1fr; gap: 4px 10px; margin: 8px 0 0; }
-    .metric-card dt { color: var(--text-dim); text-transform: uppercase; font-size: 9.5px; letter-spacing: .08em; padding-top: 2px; }
-    .metric-card dd { margin: 0; font-size: 12px; }
-    .metric-card code { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: var(--surface-2); border-radius: 5px; padding: 1px 5px; }
-    .jd-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .jd-table th, .jd-table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13px; }
-    .jd-table th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); }
-    .jd-table tr:last-child td { border-bottom: 0; }
-    .jd-table td:first-child { width: 42%; color: var(--text-dim); }
-    .jd-table .ev { color: var(--text); }
-    .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .step .n { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); }
-    .step h3 { margin: 6px 0 4px; font-size: 14px; }
-    .step p { margin: 0; font-size: 12.5px; color: var(--text-dim); }
-    .console { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: .7rem .85rem; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.7; color: var(--code-text); white-space: pre-wrap; }
-    .console .dim { opacity: .55; }
-    .console .cy { color: var(--accent); }
-    .entry-links { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
-    .entry-links a { font-size: 12px; }
+    /* ---- Editorial layer for this page ---------------------------------
+       One accent, hairline rules instead of cards, serif display type.
+       ---------------------------------------------------------------- */
+    .ba { max-width: 980px; margin: 0 auto; padding: 0 0 2rem; }
+    .ba h1, .ba h2, .ba h3 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -.01em; }
+    .ba p { margin: 0; }
+    .ba a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .ba a:hover { text-decoration-color: var(--accent); color: var(--accent-strong); }
+    .ba-kicker { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 2.2rem 0 0; }
+    .ba-hero { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3.5rem; padding: 1rem 0 2.2rem; border-bottom: 1px solid var(--border); }
+    .ba-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.15rem); line-height: 1.08; margin: .55rem 0 1rem; }
+    .ba-hero h1 em { font-style: italic; }
+    .ba-lead { font-size: 1.02rem; line-height: 1.65; color: var(--text-dim); max-width: 54ch; }
+    .ba-links { margin-top: 1.2rem; font-size: .88rem; color: var(--text-dim); }
+    .ba-links a { margin-right: .35rem; }
+    .ba-links .sep { margin: 0 .5rem; color: var(--border); }
+    .ba-sheet { margin: 0; align-self: start; }
+    .ba-sheet dt { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin-top: 1rem; }
+    .ba-sheet dt:first-child { margin-top: .3rem; }
+    .ba-sheet dd { margin: .2rem 0 0; font-size: .9rem; line-height: 1.5; }
+
+    .ba-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); }
+    .ba-stat { padding: 1.5rem 1.2rem 1.4rem; border-left: 1px solid var(--border); }
+    .ba-stat:first-child { border-left: 0; padding-left: 0; }
+    .ba-stat b { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.55rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+    .ba-stat span { display: block; margin-top: .45rem; font-size: .78rem; line-height: 1.45; color: var(--text-dim); }
+
+    .ba-section { padding-top: 3rem; }
+    .ba-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: .55rem; margin-bottom: .4rem; }
+    .ba-head h2 { font-size: 1.35rem; margin: 0; }
+    .ba-head .no { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--text-dim); }
+    .ba-note { font-size: .88rem; color: var(--text-dim); max-width: 72ch; margin: .9rem 0 .4rem; }
+
+    .ba-row { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1.4rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+    .ba-row .n { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--text-dim); padding-top: .32rem; }
+    .ba-row h3 { font-size: 1.1rem; margin: 0 0 .25rem; }
+    .ba-row p { font-size: .9rem; line-height: 1.6; color: var(--text-dim); max-width: 68ch; }
+
+    details.ba-metric { border-bottom: 1px solid var(--border); }
+    details.ba-metric summary { display: grid; grid-template-columns: 15rem 1fr 1.2rem; gap: 1.2rem; align-items: baseline; padding: .85rem 0; cursor: pointer; list-style: none; }
+    details.ba-metric summary::-webkit-details-marker { display: none; }
+    details.ba-metric summary:hover .one { color: var(--text); }
+    .ba-metric .key { font-family: 'JetBrains Mono', monospace; font-size: .8rem; }
+    .ba-metric .one { font-size: .9rem; color: var(--text-dim); transition: color .15s; }
+    .ba-metric .plus { font-family: 'JetBrains Mono', monospace; color: var(--text-dim); text-align: right; transition: transform .2s; }
+    details.ba-metric[open] .plus { transform: rotate(45deg); }
+    .ba-metric dl { display: grid; grid-template-columns: 7rem 1fr; gap: .45rem 1.2rem; margin: 0 0 1rem; padding-left: calc(15rem + 1.2rem); font-size: .86rem; }
+    .ba-metric dt { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); padding-top: .18rem; }
+    .ba-metric dd { margin: 0; line-height: 1.55; }
+    .ba-metric code { font-family: 'JetBrains Mono', monospace; font-size: .78rem; background: var(--surface-2); border-radius: 3px; padding: .05rem .35rem; }
+
+    .ba-figure { margin: 3rem 0 0; border-bottom: 1px solid var(--border); padding-bottom: 1.2rem; }
+    .ba-figure img { display: block; width: 100%; border: 1px solid var(--border); }
+    .ba-figure figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: .7rem; font-size: .78rem; color: var(--text-dim); }
+    .ba-figure figcaption a { white-space: nowrap; }
+
+    .ba-work { display: grid; grid-template-columns: 12rem 1fr; gap: 2.4rem; padding: 1.6rem 0; border-bottom: 1px solid var(--border); }
+    .ba-work .meta { font-size: .78rem; line-height: 1.6; color: var(--text-dim); }
+    .ba-work .meta b { display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .ba-work h3 { font-size: 1.25rem; margin: 0 0 .5rem; }
+    .ba-work p { font-size: .9rem; line-height: 1.65; color: var(--text-dim); margin-bottom: .55rem; }
+    .ba-work p strong { color: var(--text); font-weight: 600; }
+
+    .ba-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .ba-table th { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--border); }
+    .ba-table td { padding: .75rem .8rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+    .ba-table td:first-child { width: 40%; color: var(--text-dim); }
+    .ba-table tr:last-child td { border-bottom: 0; }
+
+    .ba-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 3rem; padding-top: .6rem; }
+    .ba-tools h3 { font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin: 0 0 .3rem; }
+    .ba-tools p { font-size: .9rem; line-height: 1.6; }
+
+    .ba-end { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.3rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; flex-wrap: wrap; }
+    .ba-end p { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.15rem; max-width: 46ch; }
+    .ba-end .cv-links { font-size: .85rem; color: var(--text-dim); }
+
+    @media (max-width: 760px) {
+      .ba-hero { grid-template-columns: 1fr; gap: 1.6rem; }
+      .ba-stats { grid-template-columns: 1fr 1fr; }
+      .ba-stat:nth-child(3) { border-left: 0; padding-left: 0; }
+      .ba-stat { border-top: 1px solid var(--border); }
+      .ba-work { grid-template-columns: 1fr; gap: .6rem; }
+      details.ba-metric summary { grid-template-columns: 1fr 1.2rem; }
+      .ba-metric .key { grid-column: 1 / -1; }
+      .ba-metric dl { padding-left: 0; grid-template-columns: 6rem 1fr; }
+      .ba-tools { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -68,290 +125,216 @@
 </header>
 
 <main id="main">
+  <article class="ba container">
 
-  <div class="container hero">
-    <div class="hero-grid">
+    <p class="ba-kicker">Portfolio · Business Analysis &amp; Automation</p>
+
+    <section class="ba-hero">
       <div>
-        <span class="role-chip">Business Analyst · Analytics &amp; Automation · Egypt · GCC · Remote</span>
-        <p class="eyebrow">Business Analyst Portfolio</p>
-        <h1>I turn <span class="hl">messy operations data</span> into metrics, dashboards and automation that move decisions.</h1>
-        <p class="lead">5+ years across finance, procurement, reporting and operations. I define the metric, mine the data, validate it to the cent, ship the report or tool that uses it, and document the whole path. FMVA- and BIDA-certified, hands-on with Odoo 17 Enterprise, SQL, ETL / Power Query, Python, Power BI and Excel VBA.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="cv-ba.html">Open the BA CV</a>
-          <a class="btn btn-ghost" href="https://hisham333nasser-design.github.io/nexus-suite/" rel="noopener">Live dashboard ↗</a>
-          <a class="btn btn-ghost" href="https://github.com/hisham333nasser-design/nexus-suite" rel="noopener">Code on GitHub ↗</a>
-        </div>
+        <h1>From scattered records to <em>numbers you can defend</em>.</h1>
+        <p class="ba-lead">Business analyst in finance operations. I map the process, define the metric, mine the data with SQL and Python, and ship the report, dashboard or automation that puts it to work — in Odoo 17, Power BI, Power Query and Excel VBA.</p>
+        <p class="ba-links">
+          <a href="cv-ba.html">BA CV</a><span class="sep">·</span>
+          <a href="https://hisham333nasser-design.github.io/nexus-suite/" rel="noopener">Live dashboard</a><span class="sep">·</span>
+          <a href="mailto:hisham333nasser@gmail.com">Email</a>
+        </p>
       </div>
-      <div class="hero-aside" aria-hidden="true">
-        <div class="mini-window">
-          <div class="mini-titlebar"><span class="mini-dot r"></span><span class="mini-dot y"></span><span class="mini-dot g"></span><span class="mono" style="margin-left:.5rem;font-size:.7rem;color:var(--text-dim)">business-metrics.yaml</span></div>
-          <div class="mini-body mono">
-            <div class="mini-row"><span class="mini-k">metric</span><span>ap_match_rate</span></div>
-            <div class="mini-row"><span class="mini-k">formula</span><span>matched / eta_docs</span></div>
-            <div class="mini-row"><span class="mini-k">source</span><span>Odoo × ETA</span></div>
-            <div class="mini-row"><span class="mini-k">owner</span><span>AP · Finance</span></div>
-            <div class="mini-row"><span class="mini-k">decision</span><span>pay · hold · escalate</span></div>
-            <div class="mini-bar"><div style="width:86%"></div></div>
-            <div class="mini-verdict">✓ one definition per decision</div>
-          </div>
+      <dl class="ba-sheet">
+        <dt>Based in</dt><dd>Giza, Egypt</dd>
+        <dt>Currently</dt><dd>Business Analyst, industrial services — Apr 2026 → present</dd>
+        <dt>Focus</dt><dd>Metric definition · reporting automation · reconciliation</dd>
+        <dt>Stack</dt><dd>SQL · Power BI / DAX · Python · Excel VBA · Odoo 17</dd>
+        <dt>Credentials</dt><dd>FMVA · BIDA (Corporate Finance Institute)</dd>
+        <dt>Open to</dt><dd>Egypt · GCC · Remote</dd>
+      </dl>
+    </section>
+
+    <section class="ba-stats" aria-label="Selected results">
+      <div class="ba-stat"><b>30–300×</b><span>faster lookup after rewriting the reconciliation query path (22.9 s → 74–670 ms)</span></div>
+      <div class="ba-stat"><b>226k</b><span>documents processed in 4.5 s by the reporting engine</span></div>
+      <div class="ba-stat"><b>45</b><span>automated tests guarding matching, allocation and performance</span></div>
+      <div class="ba-stat"><b>12</b><span>modules in one internal finance-ops suite</span></div>
+    </section>
+
+    <section class="ba-section" id="approach">
+      <div class="ba-head"><h2>How I work</h2><span class="no">01</span></div>
+      <div class="ba-row"><span class="n">01</span><div><h3>Discover</h3><p>Talk to the people doing the work, watch the process, and write down where data is missing, late or wrong.</p></div></div>
+      <div class="ba-row"><span class="n">02</span><div><h3>Define the metric</h3><p>One name, one formula, one source, one owner — and the decision it is supposed to drive.</p></div></div>
+      <div class="ba-row"><span class="n">03</span><div><h3>Analyze</h3><p>SQL and Python over the raw tables; segment, compare, and quantify the opportunity before recommending anything.</p></div></div>
+      <div class="ba-row"><span class="n">04</span><div><h3>Automate</h3><p>Turn the analysis into a repeatable report, dashboard or tool with tests and an audit trail.</p></div></div>
+      <div class="ba-row"><span class="n">05</span><div><h3>Adopt &amp; document</h3><p>Hand it over with validation rules, a fallback and a README; then check whether the decision actually changed.</p></div></div>
+    </section>
+
+    <section class="ba-section" id="metrics">
+      <div class="ba-head"><h2>Metrics catalog</h2><span class="no">02</span></div>
+      <p class="ba-note">Every metric carries its own contract: definition, formula, source system, owner and the decision it informs. Select a metric to expand it.</p>
+
+      <details class="ba-metric">
+        <summary><span class="key">ap_match_rate</span><span class="one">Odoo bills matched to ETA portal invoices</span><span class="plus">+</span></summary>
+        <dl>
+          <dt>Formula</dt><dd><code>MATCHED / ETA documents</code>, reported with every verdict: amount mismatch, reference mismatch, duplicate, missing, rejected.</dd>
+          <dt>Source</dt><dd>Odoo vendor bills × ETA incoming e-invoices.</dd>
+          <dt>Owner</dt><dd>AP team · Finance management.</dd>
+          <dt>Decision</dt><dd>Pay, hold or escalate an invoice; where to spend remediation effort.</dd>
+          <dt>Guardrail</dt><dd>Integer-cent comparison, normalized references (including Arabic diacritics), one document consumed once.</dd>
+        </dl>
+      </details>
+
+      <details class="ba-metric">
+        <summary><span class="key">missing_in_odoo_value</span><span class="one">Tax-authority value absent from the ERP</span><span class="plus">+</span></summary>
+        <dl>
+          <dt>Formula</dt><dd><code>Σ total</code> of valid portal invoices with no Odoo bill.</dd>
+          <dt>Source</dt><dd>ETA portal pull vs Odoo posted bills.</dd>
+          <dt>Owner</dt><dd>AP · Tax compliance.</dd>
+          <dt>Decision</dt><dd>Remediation priority and penalty exposure.</dd>
+          <dt>Guardrail</dt><dd>Duplicates excluded from the value; rejected and cancelled documents reported separately.</dd>
+        </dl>
+      </details>
+
+      <details class="ba-metric">
+        <summary><span class="key">weekly_cash_outflow</span><span class="one">Cash paid per ISO week, by slice</span><span class="plus">+</span></summary>
+        <dl>
+          <dt>Formula</dt><dd><code>Σ payment amount</code> grouped by ISO week and by project, cost centre, client and PO.</dd>
+          <dt>Source</dt><dd>Odoo payments → bills → purchase orders → projects.</dd>
+          <dt>Owner</dt><dd>Finance · Project managers.</dd>
+          <dt>Decision</dt><dd>Liquidity planning, budget steering, which PO is draining cash.</dd>
+          <dt>Guardrail</dt><dd>One SQL pass; the same rows feed the weekly table and every breakdown.</dd>
+        </dl>
+      </details>
+
+      <details class="ba-metric">
+        <summary><span class="key">landed_margin</span><span class="one">Sell value minus true import cost</span><span class="plus">+</span></summary>
+        <dl>
+          <dt>Formula</dt><dd><code>sell_total − (goods + allocated charges)</code> per item; charges = freight, customs, VAT, documentation, window fees.</dd>
+          <dt>Source</dt><dd>Shipments → shipment lines; charge pool from customs documents.</dd>
+          <dt>Owner</dt><dd>Procurement · Finance.</dd>
+          <dt>Decision</dt><dd>Reprice, renegotiate freight, or stop importing an item.</dd>
+          <dt>Guardrail</dt><dd>Largest-remainder allocation: every charge adds back to the cent.</dd>
+        </dl>
+      </details>
+
+      <details class="ba-metric">
+        <summary><span class="key">po_analytic_coverage</span><span class="one">PO lines carrying a project analytic</span><span class="plus">+</span></summary>
+        <dl>
+          <dt>Formula</dt><dd><code>PO lines with project_id / all PO lines</code>.</dd>
+          <dt>Source</dt><dd>Odoo purchase orders and analytic distribution.</dd>
+          <dt>Owner</dt><dd>Procurement · Finance.</dd>
+          <dt>Decision</dt><dd>Whether project P&amp;L can be trusted; which teams need a control.</dd>
+          <dt>Guardrail</dt><dd>Measured from the source system, not from what people believe the process does.</dd>
+        </dl>
+      </details>
+
+      <details class="ba-metric">
+        <summary><span class="key">report_turnaround</span><span class="one">Hours from data pull to signed report</span><span class="plus">+</span></summary>
+        <dl>
+          <dt>Formula</dt><dd><code>delivery time − kickoff time</code>, tracked per recurring report.</dd>
+          <dt>Source</dt><dd>Manual baseline vs automated pipeline timings.</dd>
+          <dt>Owner</dt><dd>Reporting team.</dd>
+          <dt>Decision</dt><dd>What to automate next, and whether automation actually paid off.</dd>
+          <dt>Guardrail</dt><dd>Benchmarked before/after; the weekly outflow report started at ~8 manual hours.</dd>
+        </dl>
+      </details>
+    </section>
+
+    <figure class="ba-figure">
+      <img src="assets/img/nexus-dashboard.png" alt="Screenshot of the Nexus demo dashboard: KPI cards, weekly cash outflow table, project and cost-centre breakdowns and AP × ETA verdicts." loading="lazy" />
+      <figcaption>
+        <span>The weekly outflow and AP × ETA views of the public demo, rebuilt from synthetic data.</span>
+        <a href="https://hisham333nasser-design.github.io/nexus-suite/" rel="noopener">Open the live dashboard ↗</a>
+      </figcaption>
+    </figure>
+
+    <section class="ba-section" id="work">
+      <div class="ba-head"><h2>Selected work</h2><span class="no">03</span></div>
+
+      <article class="ba-work">
+        <div class="meta"><b>Reconciliation</b>AP × ETA<br />Odoo 17 · SQLite · Python</div>
+        <div>
+          <h3>AP × ETA matching engine</h3>
+          <p><strong>Problem.</strong> Incoming tax-authority e-invoices were checked against the ERP by hand; duplicates, rejected invoices and portal-only documents were invisible, and a lookup took 22.9 seconds.</p>
+          <p><strong>What I shipped.</strong> A matcher with eight explicit verdicts, normalized references (case, separators, leading zeros, Arabic diacritics), integer-cent amount checks and a single-pass hash join. Every result row keeps the original text from both sides for the audit trail.</p>
+          <p><strong>Outcome.</strong> Lookup down to 74–670 ms, covered by unit tests; missing-in-ERP value and duplicates surfaced instead of guessed.</p>
+          <p><a href="https://github.com/hisham333nasser-design/nexus-suite" rel="noopener">Public demo repository ↗</a></p>
         </div>
+      </article>
+
+      <article class="ba-work">
+        <div class="meta"><b>Process</b>P2P traceability<br />Odoo · analytic coverage</div>
+        <div>
+          <h3>P2P control tower</h3>
+          <p><strong>Problem.</strong> Nobody could answer “was this bill actually ordered and received?” Bill → PO → receipt traceability lived in people’s heads and spreadsheets.</p>
+          <p><strong>What I shipped.</strong> A traceability model over purchase orders, receipts and vendor bills, with project-analytic coverage per PO line and a data-quality view. The findings became a management deck with concrete control proposals: mandatory RFQ → PO, project-linked POs, a three-way match gate.</p>
+          <p><strong>Outcome.</strong> The PR ↔ PO linkage gap and low analytic coverage became visible and measurable, and the recommended controls were agreed with stakeholders.</p>
+        </div>
+      </article>
+
+      <article class="ba-work">
+        <div class="meta"><b>Automation</b>Cash outflow · landed cost<br />Excel VBA · Power Query · Python</div>
+        <div>
+          <h3>Weekly cash outflow &amp; landed cost</h3>
+          <p><strong>Problem.</strong> Weekly cash reporting by project, cost centre, client and PO took ~8 hours manually, and import charges were allocated by hand across items.</p>
+          <p><strong>What I shipped.</strong> Two modules: an outflow report (one indexed SQL pass, ISO-week bucketing in Python) and a landed-cost allocator (value / quantity / weight basis, largest-remainder rounding, per-item margin).</p>
+          <p><strong>Outcome.</strong> Recurring manual work replaced by a repeatable run; every charge adds back to the cent and each item shows its true landed unit cost.</p>
+        </div>
+      </article>
+
+      <article class="ba-work">
+        <div class="meta"><b>Platform</b>Nexus Suite<br />12 modules · server-side auth</div>
+        <div>
+          <h3>Internal finance-ops platform</h3>
+          <p><strong>Problem.</strong> Finance work was spread across Odoo screens, portal exports, Excel patches and email. There was no single place where a reconciliation was run, approved and audited.</p>
+          <p><strong>What I shipped.</strong> Twelve modules behind one server: VAT (Form 10), AP × ETA, P2P, cash outflow, landed cost, branch sync, RFQ builder, treasury, admin and users. Server-side auth with PBKDF2, HttpOnly cookies, per-tab permissions and a hash-chained audit log; read-only against production Odoo over XML-RPC / JSON-RPC.</p>
+          <p><strong>Outcome.</strong> One tool the AP and finance team actually uses on the LAN, with every correction gated by explicit approval.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="ba-section" id="jd">
+      <div class="ba-head"><h2>Requirement → evidence</h2><span class="no">04</span></div>
+      <p class="ba-note">How the requirements of a Business Analyst role in a data-driven commerce or finance team map to work I have actually done.</p>
+      <table class="ba-table">
+        <thead><tr><th>Requirement</th><th>Where it is evidenced</th></tr></thead>
+        <tbody>
+          <tr><td>Define requirements and use data &amp; metrics to draw business insights</td><td>Requirements gathered from procurement, operations and finance; KPI definitions with formula, source and owner; recommendations presented to finance management.</td></tr>
+          <tr><td>SQL or ETL</td><td>Odoo SQL and XML-RPC / JSON-RPC extracts, Power Query ETL, SQLite reporting stores, indexed queries and one-pass joins.</td></tr>
+          <tr><td>Complex Excel VBA macros</td><td>Excel VBA and Power Query tooling for invoice matching, reconciliation and AP aging, replacing manual spreadsheet patching.</td></tr>
+          <tr><td>Own metrics, reports and dashboards</td><td>Power BI / DAX, HTML dashboards and the weekly cash-outflow report; metric contracts documented on this page.</td></tr>
+          <tr><td>Tune query performance on large datasets</td><td>22.9 s → 74–670 ms after query and data-path optimization; 226k documents processed in 4.5 s in the public demo.</td></tr>
+          <tr><td>Data integrity, test design, validation, documentation</td><td>45 automated tests, exact-cent allocation checks, audit rows for every match, README and matching-rules documentation.</td></tr>
+          <tr><td>Project management and stakeholder collaboration</td><td>Multi-team rollouts across procurement, operations, finance and tax; approval-gated writes; bilingual EN/AR documentation.</td></tr>
+          <tr><td>Tax or finance analytical background</td><td>5+ years in AP, treasury and financial reporting; ETA e-invoicing, VAT Form 10 and withholding-tax operations in Odoo.</td></tr>
+          <tr><td>Education</td><td>B.Com. Financial Accounting, Cairo University (2019–2023); FMVA and BIDA certified.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ba-section" id="toolkit">
+      <div class="ba-head"><h2>Toolkit</h2><span class="no">05</span></div>
+      <div class="ba-tools">
+        <div><h3>Analysis &amp; metrics</h3><p>Requirements discovery · metric definition · KPI frameworks · variance analysis · forecasting &amp; budgeting · scenario analysis</p></div>
+        <div><h3>Data &amp; BI</h3><p>SQL · Power BI / DAX · Power Query (ETL) · Python (stdlib, SQLite) · Excel VBA · dashboard design</p></div>
+        <div><h3>Domain</h3><p>P2P / three-way match · AP &amp; treasury · landed cost · VAT &amp; withholding tax · management reporting · IFRS / GAAP</p></div>
+        <div><h3>Ways of working</h3><p>Root-cause analysis · stakeholder communication · test design · documentation · audit-ready controls · bilingual EN/AR</p></div>
       </div>
+    </section>
+
+    <div class="ba-end">
+      <p>Open to Business Analyst, Analytics and Automation roles in Egypt, the GCC and remote.</p>
+      <span class="cv-links">
+        CV: <a href="cv-ba.html">Business Analyst</a> · <a href="cv.html">Finance</a> ·
+        <a href="mailto:hisham333nasser@gmail.com">hisham333nasser@gmail.com</a>
+      </span>
     </div>
-  </div>
 
-  <div class="container">
-    <div class="metrics" aria-label="Selected, verifiable results">
-      <div class="metric"><b>30–300×</b><span>faster query path after rewriting the reconciliation lookup (22.9 s → 74–670 ms)</span></div>
-      <div class="metric"><b>226k</b><span>documents processed in 4.5 s by the reporting engine (48k-bill workspace)</span></div>
-      <div class="metric"><b>45</b><span>automated tests guarding matching, allocation and performance</span></div>
-      <div class="metric"><b>12</b><span>modules shipped in one internal finance-ops suite</span></div>
-    </div>
-  </div>
-
-  <div class="container" style="padding:2.5rem 0 0">
-    <div class="section-head"><h2>How I work</h2><a href="#work">See the work ↓</a></div>
-    <div class="step-grid">
-      <div class="step"><span class="n">01</span><h3>Discover</h3><p>Talk to the people doing the work, watch the process, and write down where data is missing, late or wrong.</p></div>
-      <div class="step"><span class="n">02</span><h3>Define the metric</h3><p>One name, one formula, one source, one owner, and the decision it is supposed to drive.</p></div>
-      <div class="step"><span class="n">03</span><h3>Analyze</h3><p>SQL and Python over the raw tables; segment, compare, and quantify the opportunity before recommending anything.</p></div>
-      <div class="step"><span class="n">04</span><h3>Automate</h3><p>Turn the analysis into a repeatable report, dashboard or tool with tests and an audit trail.</p></div>
-      <div class="step"><span class="n">05</span><h3>Adopt &amp; document</h3><p>Hand it over with a README, validation rules and a fallback, then watch whether the decision actually changes.</p></div>
-    </div>
-  </div>
-
-  <div class="container" style="padding:2.5rem 0 0" id="metrics">
-    <div class="section-head"><h2>Metrics catalog</h2><a href="#work">How they show up in work ↓</a></div>
-    <p style="color:var(--text-dim);max-width:75ch;margin:.2rem 0 1rem">Every metric I build carries its own contract: definition, formula, source system, owner and the decision it informs. Click a metric to expand it.</p>
-    <div class="metric-board" id="metric-board">
-
-      <div class="metric-card">
-        <button class="metric-head" type="button" aria-expanded="false">
-          <span><span class="metric-name">ap_match_rate</span><span class="metric-one-liner">Odoo bills matched to ETA portal invoices</span></span>
-          <span class="metric-arrow" aria-hidden="true">▸</span>
-        </button>
-        <div class="metric-detail">
-          <dl>
-            <dt>Formula</dt><dd><code>MATCHED / ETA documents</code>, reported with every verdict (amount mismatch, reference mismatch, duplicate, missing, rejected).</dd>
-            <dt>Source</dt><dd>Odoo vendor bills × ETA incoming e-invoices.</dd>
-            <dt>Owner</dt><dd>AP team · Finance management.</dd>
-            <dt>Decision</dt><dd>Pay, hold or escalate an invoice; where to spend remediation effort.</dd>
-            <dt>Guardrail</dt><dd>Integer-cent comparison, normalized references (incl. Arabic diacritics), one document consumed once.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <button class="metric-head" type="button" aria-expanded="false">
-          <span><span class="metric-name">missing_in_odoo_value</span><span class="metric-one-liner">Tax-authority value absent from the ERP</span></span>
-          <span class="metric-arrow" aria-hidden="true">▸</span>
-        </button>
-        <div class="metric-detail">
-          <dl>
-            <dt>Formula</dt><dd><code>Σ total</code> of valid portal invoices with no Odoo bill.</dd>
-            <dt>Source</dt><dd>ETA portal pull vs Odoo posted bills.</dd>
-            <dt>Owner</dt><dd>AP · Tax compliance.</dd>
-            <dt>Decision</dt><dd>Remediation priority and penalty exposure.</dd>
-            <dt>Guardrail</dt><dd>Duplicates are excluded from the value; rejected/cancelled documents are reported separately.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <button class="metric-head" type="button" aria-expanded="false">
-          <span><span class="metric-name">weekly_cash_outflow</span><span class="metric-one-liner">Cash paid per ISO week, by slice</span></span>
-          <span class="metric-arrow" aria-hidden="true">▸</span>
-        </button>
-        <div class="metric-detail">
-          <dl>
-            <dt>Formula</dt><dd><code>Σ payment amount</code> grouped by ISO week and by project, cost centre, client and PO.</dd>
-            <dt>Source</dt><dd>Odoo payments → bills → purchase orders → projects.</dd>
-            <dt>Owner</dt><dd>Finance · Project managers.</dd>
-            <dt>Decision</dt><dd>Liquidity planning, budget steering, which PO is draining cash.</dd>
-            <dt>Guardrail</dt><dd>One SQL pass; the same rows feed the weekly table and every breakdown.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <button class="metric-head" type="button" aria-expanded="false">
-          <span><span class="metric-name">landed_margin</span><span class="metric-one-liner">Sell value minus true import cost</span></span>
-          <span class="metric-arrow" aria-hidden="true">▸</span>
-        </button>
-        <div class="metric-detail">
-          <dl>
-            <dt>Formula</dt><dd><code>sell_total − (goods + allocated charges)</code> per item; charges = freight, customs, VAT, documentation, window fees.</dd>
-            <dt>Source</dt><dd>Shipments → shipment lines; charge pool from customs documents.</dd>
-            <dt>Owner</dt><dd>Procurement · Finance.</dd>
-            <dt>Decision</dt><dd>Reprice, renegotiate freight, or stop importing an item.</dd>
-            <dt>Guardrail</dt><dd>Largest-remainder allocation: every charge adds back to the cent.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <button class="metric-head" type="button" aria-expanded="false">
-          <span><span class="metric-name">po_analytic_coverage</span><span class="metric-one-liner">PO lines carrying a project analytic</span></span>
-          <span class="metric-arrow" aria-hidden="true">▸</span>
-        </button>
-        <div class="metric-detail">
-          <dl>
-            <dt>Formula</dt><dd><code>PO lines with project_id / all PO lines</code>.</dd>
-            <dt>Source</dt><dd>Odoo purchase orders and analytic distribution.</dd>
-            <dt>Owner</dt><dd>Procurement · Finance.</dd>
-            <dt>Decision</dt><dd>Whether project P&amp;L can be trusted; which teams need a control.</dd>
-            <dt>Guardrail</dt><dd>Measured from the source system, not from what people believe the process does.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <button class="metric-head" type="button" aria-expanded="false">
-          <span><span class="metric-name">report_turnaround</span><span class="metric-one-liner">Hours from data pull to signed report</span></span>
-          <span class="metric-arrow" aria-hidden="true">▸</span>
-        </button>
-        <div class="metric-detail">
-          <dl>
-            <dt>Formula</dt><dd><code>delivery time − kickoff time</code>, tracked per recurring report.</dd>
-            <dt>Source</dt><dd>Manual baseline vs automated pipeline timings.</dd>
-            <dt>Owner</dt><dd>Reporting team.</dd>
-            <dt>Decision</dt><dd>What to automate next, and whether automation actually paid off.</dd>
-            <dt>Guardrail</dt><dd>Benchmarked before/after; the weekly outflow report started at ~8 manual hours.</dd>
-          </dl>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="container" style="padding:2.5rem 0 0" id="work">
-    <div class="section-head"><h2>Selected work</h2><a href="#jd">JD alignment ↓</a></div>
-
-    <article class="entry">
-      <h3>AP × ETA reconciliation engine</h3>
-      <div class="entry-body">
-        <h4>Problem</h4>
-        <p>Incoming tax-authority e-invoices were checked against the ERP by hand. Duplicates, rejected invoices and portal-only documents were invisible, and a lookup took 22.9 seconds.</p>
-        <h4>What I shipped</h4>
-        <p>A matching engine with 8 explicit verdicts, normalized references (case, separators, leading zeros, Arabic diacritics), integer-cent amount checks and a single-pass hash join. The audit output carries the original text of both sides for every row.</p>
-        <h4>Outcome</h4>
-        <p>Lookup down to 74–670 ms (30–300× faster), covered by unit tests; missing-in-ERP value and duplicates surfaced instead of guessed.</p>
-        <div class="entry-links"><a class="btn btn-ghost" href="https://github.com/hisham333nasser-design/nexus-suite" rel="noopener">Public demo repo ↗</a><a class="btn btn-ghost" href="https://hisham333nasser-design.github.io/nexus-suite/" rel="noopener">Live dashboard ↗</a></div>
-      </div>
-    </article>
-
-    <article class="entry">
-      <h3>P2P control tower</h3>
-      <div class="entry-body">
-        <h4>Problem</h4>
-        <p>Nobody could answer "was this bill actually ordered and received?" Bill → PO → receipt traceability lived in people's heads and spreadsheets.</p>
-        <h4>What I shipped</h4>
-        <p>A traceability model over Odoo purchase orders, receipts and vendor bills, with project-analytic coverage per PO line and a data-quality view. Findings were turned into a management deck with concrete control proposals (mandatory RFQ → PO, project-linked POs, three-way match gate).</p>
-        <h4>Outcome</h4>
-        <p>The PR ↔ PO linkage gap and low analytic coverage became visible and measurable, and the recommended controls were agreed with stakeholders.</p>
-      </div>
-    </article>
-
-    <article class="entry">
-      <h3>Weekly cash outflow &amp; landed cost</h3>
-      <div class="entry-body">
-        <h4>Problem</h4>
-        <p>Weekly cash reporting by project, cost centre, client and PO took ~8 hours manually, and import charges were allocated by hand across items.</p>
-        <h4>What I shipped</h4>
-        <p>Two Nexus modules: an outflow report (one indexed SQL pass, ISO-week bucketing in Python) and a landed-cost allocator (value / quantity / weight basis, largest-remainder rounding, per-item margin).</p>
-        <h4>Outcome</h4>
-        <p>Recurring manual work replaced by a repeatable run; every charge adds back to the cent and each item shows its true landed unit cost.</p>
-      </div>
-    </article>
-
-    <article class="entry">
-      <h3>Nexus Suite — internal finance-ops platform</h3>
-      <div class="entry-body">
-        <h4>Problem</h4>
-        <p>Finance work was spread across Odoo screens, portal exports, Excel patches and email. There was no single place where a reconciliation was run, approved and audited.</p>
-        <h4>What I shipped</h4>
-        <p>12 modules behind one server: VAT (Form 10), AP × ETA, P2P, cash outflow, landed cost, branch sync, RFQ builder, treasury, admin/users. Server-side auth (PBKDF2, HttpOnly cookies, per-tab permissions, hash-chained audit log), read-only against production Odoo over XML-RPC / JSON-RPC.</p>
-        <h4>Outcome</h4>
-        <p>One tool the AP and finance team actually uses on the LAN, with every correction gated by explicit approval.</p>
-        <div class="console" aria-label="Platform startup (sanitized)"><span class="cy">NEXUS SUITE v4.0</span> <span class="dim">·</span> server-side auth ON
-local  → http://127.0.0.1:8788
-<span class="dim">[auto-sync]</span> enabled - incremental recon sync every 45 min
-GET /app <span class="dim">302</span> · GET /login <span class="dim">200</span> · GET /api/auth/state <span class="dim">200</span></div>
-      </div>
-    </article>
-  </div>
-
-  <div class="container" style="padding:2.5rem 0 0" id="jd">
-    <div class="section-head"><h2>JD alignment</h2><a href="https://github.com/hisham333nasser-design/nexus-suite" rel="noopener">See the code ↗</a></div>
-    <p style="color:var(--text-dim);max-width:75ch;margin:.2rem 0 1rem">How the requirements of a Business Analyst role in a data-driven commerce/finance team map to what I have actually done.</p>
-    <table class="jd-table">
-      <thead><tr><th>Requirement</th><th>Where it is evidenced</th></tr></thead>
-      <tbody>
-        <tr><td>Defining requirements and using data &amp; metrics to draw business insights</td><td class="ev">Requirements gathered from procurement, operations and finance; KPI definitions with formula, source and owner; recommendations presented to finance management.</td></tr>
-        <tr><td>SQL or ETL experience</td><td class="ev">Odoo SQL and XML-RPC / JSON-RPC extracts, Power Query (ETL), SQLite reporting stores, indexed queries and one-pass joins.</td></tr>
-        <tr><td>Complex Excel VBA macros</td><td class="ev">Excel VBA + Power Query tooling for invoice matching, reconciliation and AP aging, replacing manual spreadsheet patching.</td></tr>
-        <tr><td>Own metrics, reports and dashboards</td><td class="ev">Power BI / DAX, HTML dashboards and the weekly cash-outflow report; metric contracts documented on this page.</td></tr>
-        <tr><td>Tune query performance on large datasets</td><td class="ev">22.9 s → 74–670 ms after query and data-path optimization; 226k documents processed in 4.5 s in the public demo.</td></tr>
-        <tr><td>Data integrity, test design, validation, documentation</td><td class="ev">45 automated tests, exact-cent allocation checks, audit rows for every match, README and matching-rules docs.</td></tr>
-        <tr><td>Project management &amp; stakeholder collaboration</td><td class="ev">Multi-team rollouts (procurement, operations, finance, tax), approval-gated writes, bilingual EN/AR documentation.</td></tr>
-        <tr><td>Tax / finance analytical background</td><td class="ev">5+ years in AP, treasury and financial reporting; ETA e-invoicing, VAT Form 10 and withholding-tax operations in Odoo.</td></tr>
-        <tr><td>Education</td><td class="ev">B.Com. Financial Accounting, Cairo University (2019–2023); FMVA and BIDA certified.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="container" style="padding:2.5rem 0 0">
-    <div class="section-head"><h2>Toolkit</h2><a href="cv-ba.html">Full BA CV ↗</a></div>
-    <div class="skill-groups">
-      <div class="skill-group">
-        <h3>Analysis &amp; Metrics</h3>
-        <div class="chips"><span class="chip">Requirements discovery</span><span class="chip">Metric definition</span><span class="chip">KPI frameworks</span><span class="chip">Variance analysis</span><span class="chip">Forecasting &amp; budgeting</span><span class="chip">Scenario analysis</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Data &amp; BI</h3>
-        <div class="chips"><span class="chip">SQL</span><span class="chip">Power BI / DAX</span><span class="chip">Power Query (ETL)</span><span class="chip">Python (stdlib, SQLite)</span><span class="chip">Excel VBA</span><span class="chip">Dashboard design</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Domain</h3>
-        <div class="chips"><span class="chip">P2P / three-way match</span><span class="chip">AP &amp; treasury</span><span class="chip">Landed cost</span><span class="chip">VAT &amp; withholding tax</span><span class="chip">Management reporting</span><span class="chip">IFRS / GAAP</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Ways of working</h3>
-        <div class="chips"><span class="chip">Root-cause analysis</span><span class="chip">Stakeholder communication</span><span class="chip">Test design</span><span class="chip">Documentation</span><span class="chip">Audit-ready controls</span><span class="chip">Bilingual EN/AR</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="container" style="padding:2.5rem 0 1rem">
-    <div class="card" style="display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap">
-      <div>
-        <h3 style="margin:0 0 .25rem">Looking for a Business Analyst who ships?</h3>
-        <p style="margin:0;color:var(--text-dim)">Open to Business Analyst, Analytics and Automation roles in Egypt, the GCC and remote.</p>
-      </div>
-      <div class="hero-ctas" style="margin:0">
-        <a class="btn btn-primary" href="mailto:hisham333nasser@gmail.com">Email me</a>
-        <a class="btn btn-ghost" href="cv-ba.html">BA CV</a>
-      </div>
-    </div>
-  </div>
-
+  </article>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>© <span data-year></span> Hisham Nasser Ibrahim — Giza, Egypt</span>
-    <span><a href="cv.html">CV</a> · <a href="mailto:hisham333nasser@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/hisham-nasser-h968461" rel="me">LinkedIn</a> · <a href="https://github.com/hisham333nasser-design" rel="me">GitHub</a></span>
+    <span><a href="cv.html">CV</a> · <a href="mailto:hisham333nasser@gmail.com">Email</a></span>
   </div>
 </footer>
 <script src="main.js"></script>
-<script>
-  // Metrics catalog: each card is a disclosure widget.
-  document.querySelectorAll('#metric-board .metric-head').forEach(function (head) {
-    head.addEventListener('click', function () {
-      var card = head.closest('.metric-card');
-      var open = card.classList.toggle('open');
-      head.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-</script>
 </body>
 </html>
